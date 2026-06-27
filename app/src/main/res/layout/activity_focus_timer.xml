@@ -1,0 +1,490 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <!-- Decorative top glow orb -->
+    <View
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-80dp"
+        android:layout_marginEnd="-80dp"
+        android:background="@drawable/bg_orb_top"
+        android:alpha="0.28"/>
+
+    <!-- Decorative bottom glow orb -->
+    <View
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="-50dp"
+        android:layout_marginStart="-50dp"
+        android:background="@drawable/bg_orb_bottom"
+        android:alpha="0.18"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- ═══ HEADER ═══ -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="48dp"
+            android:paddingBottom="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/btnBack"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:src="@android:drawable/ic_media_previous"
+                app:tint="#FFFFFF"
+                android:background="@drawable/bg_icon_circle"
+                android:padding="9dp"
+                android:contentDescription="Back"
+                android:layout_marginEnd="14dp"/>
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:text="Focus Timer"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:fontFamily="sans-serif-condensed"
+                    android:letterSpacing="0.01"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:text="Stay in the zone"
+                    android:textSize="12sp"
+                    android:textColor="#8899FF"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ═══ TASK CHIP ═══ -->
+        <LinearLayout
+            android:id="@+id/layoutTaskChip"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_task_chip"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:orientation="vertical"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:text="FOCUSING ON"
+                    android:textColor="#A0A8FF"
+                    android:textSize="9sp"
+                    android:letterSpacing="0.12"
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvTaskName"
+                    android:text="No task selected"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginTop="2dp"
+                    android:maxLines="1"
+                    android:ellipsize="end"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+
+            <TextView
+                android:text="Change"
+                android:textColor="#C8B4FF"
+                android:textSize="11sp"
+                android:layout_marginEnd="6dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <!-- Chevron arrow -->
+            <View
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@drawable/bg_chevron_right"
+                android:layout_gravity="center_vertical"/>
+
+        </LinearLayout>
+
+        <!-- ═══ MODE CHIPS ═══ -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/chipWork"
+                android:text="WORK"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.10"
+                android:gravity="center"
+                android:background="@drawable/bg_mode_chip_work"
+                android:textColor="#C8B4FF"
+                android:paddingTop="9dp"
+                android:paddingBottom="9dp"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <TextView
+                android:id="@+id/chipShort"
+                android:text="SHORT BREAK"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:gravity="center"
+                android:background="@drawable/bg_mode_chip_dim"
+                android:textColor="#335533"
+                android:alpha="0.4"
+                android:paddingTop="9dp"
+                android:paddingBottom="9dp"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:clickable="true"
+                android:focusable="true"/>
+
+            <TextView
+                android:id="@+id/chipLong"
+                android:text="LONG BREAK"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:gravity="center"
+                android:background="@drawable/bg_mode_chip_dim"
+                android:textColor="#334466"
+                android:alpha="0.4"
+                android:paddingTop="9dp"
+                android:paddingBottom="9dp"
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"/>
+
+        </LinearLayout>
+
+        <!-- ═══ TIMER RING ═══ -->
+        <!--
+            The circular progress ring is drawn in FocusTimerActivity using a Canvas
+            on a custom TimerRingView, placed here as a FrameLayout container.
+            Alternatively use a ProgressBar with a circular drawable (see note below).
+        -->
+        <FrameLayout
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:layout_marginTop="4dp">
+
+            <!--
+                OPTION A (recommended): Custom view
+                Replace this ProgressBar with:
+                <com.focus_flow.views.TimerRingView
+                    android:id="@+id/timerRing"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"/>
+                See TimerRingView.java implementation note below.
+
+                OPTION B (quick): Use a ProgressBar styled as a circle ring.
+                The ProgressBar below is a working fallback.
+            -->
+            <ProgressBar
+                android:id="@+id/timerRing"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:max="100"
+                android:progress="75"
+                android:rotation="-90"
+                android:progressDrawable="@drawable/bg_timer_ring"
+                android:background="@drawable/bg_timer_ring_track"/>
+
+            <!-- Timer text overlay -->
+            <LinearLayout
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <TextView
+                    android:id="@+id/tvTimerDisplay"
+                    android:text="25:00"
+                    android:textColor="#FFFFFF"
+                    android:textSize="44sp"
+                    android:textStyle="bold"
+                    android:fontFamily="sans-serif-condensed"
+                    android:letterSpacing="-0.02"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+
+                <TextView
+                    android:id="@+id/tvPhaseLabel"
+                    android:text="WORK SESSION"
+                    android:textColor="#A0A8FF"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.12"
+                    android:layout_marginTop="4dp"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"/>
+            </LinearLayout>
+        </FrameLayout>
+
+        <!-- ═══ CONTROLS ═══ -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="18dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Reset -->
+            <ImageButton
+                android:id="@+id/btnReset"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_reset"
+                app:tint="#AAAACC"
+                android:background="@drawable/bg_icon_circle"
+                android:padding="12dp"
+                android:contentDescription="Reset"
+                android:layout_marginEnd="20dp"/>
+
+            <!-- Play / Pause (primary CTA) -->
+            <ImageButton
+                android:id="@+id/btnPlayPause"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:src="@drawable/ic_play"
+                app:tint="#1A0050"
+                android:background="@drawable/bg_play_button"
+                android:padding="16dp"
+                android:contentDescription="Play/Pause"/>
+
+            <!-- Skip -->
+            <ImageButton
+                android:id="@+id/btnSkip"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:src="@drawable/ic_skip"
+                app:tint="#AAAACC"
+                android:background="@drawable/bg_icon_circle"
+                android:padding="12dp"
+                android:contentDescription="Skip"
+                android:layout_marginStart="20dp"/>
+
+        </LinearLayout>
+
+        <!-- ═══ CYCLE DOTS ═══ -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginBottom="20dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <View
+                android:id="@+id/dot0"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/dot_done"
+                android:layout_marginEnd="8dp"/>
+
+            <View
+                android:id="@+id/dot1"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/dot_active"
+                android:layout_marginEnd="8dp"/>
+
+            <View
+                android:id="@+id/dot2"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/dot_pending"
+                android:layout_marginEnd="8dp"/>
+
+            <View
+                android:id="@+id/dot3"
+                android:layout_width="10dp"
+                android:layout_height="10dp"
+                android:background="@drawable/dot_pending"/>
+
+        </LinearLayout>
+
+        <!-- ═══ SESSION STATS ═══ -->
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <!-- Sessions -->
+            <androidx.cardview.widget.CardView
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#00000000">
+
+                <LinearLayout
+                    android:background="@drawable/bg_stat_card_purple"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="14dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/tvSessions"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:text="SESSIONS"
+                        android:textColor="#4A45AA"
+                        android:textSize="9sp"
+                        android:letterSpacing="0.10"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Minutes Focused -->
+            <androidx.cardview.widget.CardView
+                android:layout_weight="1"
+                android:layout_marginEnd="6dp"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#00000000">
+
+                <LinearLayout
+                    android:background="@drawable/bg_stat_card_purple"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="14dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/tvFocused"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:text="MINS FOCUSED"
+                        android:textColor="#4A45AA"
+                        android:textSize="9sp"
+                        android:letterSpacing="0.10"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Day Streak -->
+            <androidx.cardview.widget.CardView
+                android:layout_weight="1"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#00000000">
+
+                <LinearLayout
+                    android:background="@drawable/bg_stat_card_amber"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="14dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:id="@+id/tvStreak"
+                        android:text="0"
+                        android:textColor="#FFFFFF"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-condensed"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:text="DAY STREAK"
+                        android:textColor="#553300"
+                        android:textSize="9sp"
+                        android:letterSpacing="0.10"
+                        android:textStyle="bold"
+                        android:layout_marginTop="2dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

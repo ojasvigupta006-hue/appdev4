@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient">
+
+    <!-- Decorative top glow orb -->
+    <View
+        android:layout_width="200dp"
+        android:layout_height="200dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-70dp"
+        android:layout_marginEnd="-70dp"
+        android:background="@drawable/bg_orb_top"
+        android:alpha="0.28"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:overScrollMode="never"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="48dp">
+
+            <!-- ═══ HEADER ═══ -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingTop="48dp"
+                android:paddingBottom="20dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <!-- Back button circle -->
+                <ImageView
+                    android:id="@+id/btnBack"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:src="@android:drawable/ic_media_previous"
+                    app:tint="#FFFFFF"
+                    android:background="@drawable/bg_icon_circle"
+                    android:padding="9dp"
+                    android:contentDescription="Back"
+                    android:layout_marginEnd="14dp"/>
+
+                <LinearLayout
+                    android:orientation="vertical"
+                    android:layout_weight="1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content">
+
+                    <TextView
+                        android:text="New Task"
+                        android:textSize="26sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF"
+                        android:fontFamily="sans-serif-condensed"
+                        android:letterSpacing="0.01"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <TextView
+                        android:text="What needs to get done?"
+                        android:textSize="12sp"
+                        android:textColor="#8899FF"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ═══ FORM CARD ═══ -->
+            <androidx.cardview.widget.CardView
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="#00000000">
+
+                <LinearLayout
+                    android:background="@drawable/bg_form_card"
+                    android:orientation="vertical"
+                    android:padding="22dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <!-- Task Title -->
+                    <TextView
+                        android:text="TASK TITLE"
+                        android:textColor="#7788CC"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.14"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="7dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <EditText
+                        android:id="@+id/etTitle"
+                        android:hint="e.g. Finish assignment..."
+                        android:textColorHint="#445580"
+                        android:textColor="#FFFFFF"
+                        android:textSize="15sp"
+                        android:background="@drawable/bg_input_field"
+                        android:padding="13dp"
+                        android:layout_marginBottom="20dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"/>
+
+                    <!-- Deadline -->
+                    <TextView
+                        android:text="DEADLINE"
+                        android:textColor="#7788CC"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.14"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="7dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <LinearLayout
+                        android:id="@+id/etDeadline"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:background="@drawable/bg_input_field"
+                        android:padding="13dp"
+                        android:layout_marginBottom="20dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:focusable="true"
+                        android:clickable="true">
+
+                        <ImageView
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
+                            android:src="@android:drawable/ic_menu_today"
+                            app:tint="#7B9EFF"
+                            android:layout_marginEnd="10dp"
+                            android:contentDescription="Calendar"/>
+
+                        <EditText
+                            android:id="@+id/etDeadlineText"
+                            android:hint="Select a date"
+                            android:textColorHint="#445580"
+                            android:textColor="#FFFFFF"
+                            android:textSize="14sp"
+                            android:background="@null"
+                            android:focusable="false"
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+
+                    <!-- Priority — chip row -->
+                    <TextView
+                        android:text="PRIORITY"
+                        android:textColor="#7788CC"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.14"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="10dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <!--
+                        Priority chips: in your AddTaskActivity, use a RadioGroup or
+                        manage selection state manually — highlight the selected chip
+                        with the colored bg_priority_chip_* drawable and dim the others.
+                        Recommended: use MaterialButtonToggleGroup or a RadioGroup with
+                        custom radio buttons for single-select behavior.
+                    -->
+                    <LinearLayout
+                        android:id="@+id/layoutPriorityChips"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="20dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <!-- HIGH chip -->
+                        <TextView
+                            android:id="@+id/chipHigh"
+                            android:text="HIGH"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.10"
+                            android:gravity="center"
+                            android:background="@drawable/bg_chip_high"
+                            android:textColor="#FF6B8A"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:clickable="true"
+                            android:focusable="true"/>
+
+                        <!-- MEDIUM chip -->
+                        <TextView
+                            android:id="@+id/chipMedium"
+                            android:text="MEDIUM"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.10"
+                            android:gravity="center"
+                            android:background="@drawable/bg_chip_medium"
+                            android:textColor="#FFB84D"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:clickable="true"
+                            android:focusable="true"/>
+
+                        <!-- LOW chip -->
+                        <TextView
+                            android:id="@+id/chipLow"
+                            android:text="LOW"
+                            android:textSize="11sp"
+                            android:textStyle="bold"
+                            android:letterSpacing="0.10"
+                            android:gravity="center"
+                            android:background="@drawable/bg_chip_low"
+                            android:textColor="#50E898"
+                            android:paddingTop="10dp"
+                            android:paddingBottom="10dp"
+                            android:layout_weight="1"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:focusable="true"/>
+                    </LinearLayout>
+
+                    <!-- Category -->
+                    <TextView
+                        android:text="CATEGORY"
+                        android:textColor="#7788CC"
+                        android:textSize="10sp"
+                        android:letterSpacing="0.14"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="7dp"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"/>
+
+                    <Spinner
+                        android:id="@+id/spCategory"
+                        android:background="@drawable/bg_spinner_field"
+                        android:padding="13dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:popupBackground="@drawable/bg_spinner_popup"/>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- ═══ SAVE BUTTON ═══ -->
+            <Button
+                android:id="@+id/btnSave"
+                android:text="Save Task"
+                android:textColor="#1A0050"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:letterSpacing="0.04"
+                android:background="@drawable/bg_save_button"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="18dp"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:stateListAnimator="@null"/>
+
+        </LinearLayout>
+    </ScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

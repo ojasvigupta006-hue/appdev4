@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- ── Gradient Background ── -->
+    <color name="bg_start">#0D0824</color>
+    <color name="bg_mid">#1A0A3D</color>
+    <color name="bg_end">#0D1A4A</color>
+
+    <!-- ── Accent Colors ── -->
+    <color name="accent_purple">#C8B4FF</color>
+    <color name="accent_purple_dim">#7B6FCC</color>
+    <color name="accent_blue">#7B9EFF</color>
+    <color name="accent_cyan">#4DDDFF</color>
+
+    <!-- ── Priority Colors ── -->
+    <color name="priority_high">#FF6B8A</color>
+    <color name="priority_high_bg">#3D1020</color>
+    <color name="priority_medium">#FFB84D</color>
+    <color name="priority_medium_bg">#3D2800</color>
+    <color name="priority_low">#50E898</color>
+    <color name="priority_low_bg">#0A3020</color>
+
+    <!-- ── Card Surfaces ── -->
+    <color name="card_glass">#1A1040</color>
+    <color name="card_glass_border">#2D1F60</color>
+    <color name="card_purple">#140D38</color>
+    <color name="card_green">#0A2018</color>
+    <color name="card_amber">#1E1400</color>
+    <color name="card_red">#1E0810</color>
+
+    <!-- ── Text ── -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#8899FF</color>
+    <color name="text_muted">#445580</color>
+    <color name="text_hint">#334466</color>
+
+    <!-- ── Stat card accent label colors ── -->
+    <color name="label_purple">#8B80FF</color>
+    <color name="label_green">#50E898</color>
+    <color name="label_amber">#FFB84D</color>
+    <color name="label_red">#FF6B8A</color>
+
+    <!-- ── UI Chrome ── -->
+    <color name="input_bg">#120C30</color>
+    <color name="input_border">#2A1F55</color>
+    <color name="icon_circle_bg">#1E1448</color>
+    <color name="orb_purple">#7C4DFF</color>
+    <color name="orb_cyan">#00CFFF</color>
+
+</resources>
